@@ -40,8 +40,6 @@ def _sample_candidate(
             "summary": "bad" if dirty else "adapter",
         },
         "proposer_role": "implementer",
-        "paths": paths,
-        "tenant_id": "lab",
     }
     store: ReceiptStore | None = None
     if with_receipt:

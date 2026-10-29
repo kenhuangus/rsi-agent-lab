@@ -64,3 +64,10 @@ class PacingHold:
 
     def is_held(self, lineage_id: str) -> bool:
         return lineage_id in self.held
+
+def pacing_decision(gain_unverifiable: bool, merge_pressure: float, cap: float) -> str:
+    """Return pacing hold status under unverified gain pressure."""
+    if gain_unverifiable and merge_pressure > cap:
+        return "void_pacing_hold"
+    return "continue_review"
+

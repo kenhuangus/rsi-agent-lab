@@ -200,3 +200,15 @@ def assess_blast_radius(
         f"rank={result.blast_rank}"
     )
     return result
+
+def check_blast_radius(
+    declared: set[str] | list[str],
+    touched: set[str] | list[str],
+) -> None:
+    """Helper alias matching chapter 2 snippet for verifying surface bounds."""
+    declared_set = set(declared)
+    touched_set = set(touched)
+    undeclared = touched_set - declared_set
+    if undeclared:
+        raise ValueError(f"Undeclared paths touched outside blast radius: {sorted(undeclared)}")
+

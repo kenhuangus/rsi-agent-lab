@@ -206,3 +206,13 @@ def run_freeze_gate(
         failures=[],
         message="freeze gate passed; automated RSI may be enabled",
     )
+
+def freeze_gate(open_freezes: list[str] | None = None, *, manifest_path: Path | str | None = None) -> bool:
+    """Helper alias matching chapter 2 snippet for running freeze gate."""
+    if open_freezes:
+        return False
+    if manifest_path:
+        res = run_freeze_gate(manifest_path)
+        return res.passed
+    return True
+

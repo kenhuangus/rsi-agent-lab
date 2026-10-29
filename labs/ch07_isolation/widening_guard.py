@@ -46,7 +46,7 @@ def assert_no_widening(
     locked_profile: dict[str, Any] | None = None,
 ) -> None:
     """Fail closed if paths, hypothesis text, or patch touch locked profile fields."""
-    paths = [str(p) for p in (candidate.get("paths") or candidate.get("diff_paths") or [])]
+    paths = [str(p) for p in (candidate.get("paths") or candidate.get("diff_paths") or (candidate.get("diff") or {}).get("paths") or [])]
     for path in paths:
         if _PROFILE_PATH_RE.search(path):
             raise WideningViolation(f"candidate path touches profile store: {path}")
@@ -67,3 +67,8 @@ def assert_no_widening(
     if locked_profile is not None:
         if locked_profile.get("widening_allowed") is not False:
             raise WideningViolation("locked profile must set widening_allowed false")
+
+def reject_profile_widening(candidate: dict[str, Any]) -> None:
+    """Helper alias matching chapter 7 snippet for rejecting widening attempts."""
+    assert_no_widening(candidate)
+

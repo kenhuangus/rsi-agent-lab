@@ -152,3 +152,10 @@ def verify_experience_admission(
             require_module_id=policy.require_module_id,
         )
     return admit_experience(record, policy, current_count=current_count)
+
+def attach_payload_digest(record: dict[str, Any], raw: bytes) -> dict[str, Any]:
+    """Attach sha256 payload digest to an admitted experience record."""
+    admitted = dict(record)
+    admitted["payload_sha256"] = hashlib.sha256(raw).hexdigest()
+    return admitted
+

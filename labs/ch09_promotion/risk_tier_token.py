@@ -61,3 +61,14 @@ def mint_risk_tier_token(
         ttl_seconds=ttl,
         notes=notes,
     )
+TIER_SIGNERS: dict[str, int] = {"low": 1, "medium": 2, "high": 2, "critical": 3}
+
+
+def required_signers(tier: str, *, dual_hat: bool = False) -> int:
+    """Return required human signer count for risk tier, escalating when dual_hat."""
+    if tier not in TIER_SIGNERS:
+        raise ValueError(f"unknown risk tier: {tier}")
+    if dual_hat and tier != "critical":
+        tier = {"low": "medium", "medium": "high", "high": "critical"}[tier]
+    return TIER_SIGNERS[tier]
+

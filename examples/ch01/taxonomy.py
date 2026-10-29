@@ -23,6 +23,15 @@ class TaxonomyCell:
     mutability: Mutability
     evaluability: Evaluability
 
+
+    def describe(self) -> str:
+        """Return human-readable classification description."""
+        if self.is_rsi_target:
+            return "RSI target (mutable and evaluable)"
+        if self.mutability is Mutability.LOCKED:
+            return "Locked infrastructure (immutable)"
+        return "Non-evaluable component (manual review only)"
+
     @property
     def is_rsi_target(self) -> bool:
         """True only if independently mutable and evaluable."""

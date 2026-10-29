@@ -1,4 +1,4 @@
-﻿"""Refuse gate: score_fn must not be owned by the candidate payload."""
+"""Refuse gate: score_fn must not be owned by the candidate payload."""
 from __future__ import annotations
 
 from collections.abc import Callable

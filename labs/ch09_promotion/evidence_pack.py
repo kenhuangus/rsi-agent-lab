@@ -46,3 +46,17 @@ def verify_evidence_pack(pack: dict[str, Any]) -> bool:
     body = {k: v for k, v in pack.items() if k != "pack_hash"}
     expected = hashlib.sha256(_canonical(body)).hexdigest()
     return pack.get("pack_hash") == expected
+
+class EvidenceError(ValueError):
+    """Raised when evidence pack is incomplete."""
+
+
+REQUIRED_EVIDENCE_FIELDS = ("sealed_decision", "isolation_receipt", "adversary_pass", "frozen_scan", "metric_card_id")
+
+
+def assert_evidence_pack(pack: dict[str, Any]) -> None:
+    """Assert all required evidence components are present in pack."""
+    missing = [k for k in REQUIRED_EVIDENCE_FIELDS if not pack.get(k)]
+    if missing:
+        raise EvidenceError(f"missing evidence: {missing}")
+

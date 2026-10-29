@@ -137,3 +137,27 @@ class ReceiptStore:
         if not verify_receipt(receipt):
             raise PermissionError("isolation receipt signature invalid")
         return receipt
+
+def emit_receipt(
+    *,
+    lineage_id: str,
+    profile_id: str,
+    clean: bool,
+    egress: list[str] | None = None,
+    diff_paths: list[str] | None = None,
+    profile: dict[str, Any] | None = None,
+    key: bytes | None = None,
+) -> dict[str, Any]:
+    """Helper alias matching chapter 7 snippet for issuing signed isolation receipts."""
+    from labs.ch07_isolation.sandbox_profile import default_lab_profile
+    prof = profile or default_lab_profile()
+    r = issue_receipt(
+        lineage_id=lineage_id,
+        profile=prof,
+        diff_paths=diff_paths or [],
+        egress_hosts=egress or [],
+        clean=clean,
+        key=key,
+    )
+    return r.to_dict()
+

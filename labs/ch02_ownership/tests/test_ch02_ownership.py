@@ -302,3 +302,6 @@ def test_cli_freeze_requires_evidence(tmp_path: Path) -> None:
     manifest_path.write_text(json.dumps(MANIFEST), encoding="utf-8")
     code = main(["freeze", "--manifest", str(manifest_path)])
     assert code == 1
+# Alias matching Chapter 2 listing
+def test_parent_traversal_refused() -> None:
+    test_refuse_parent_traversal()

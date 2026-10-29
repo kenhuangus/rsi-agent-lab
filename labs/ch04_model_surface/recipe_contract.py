@@ -108,3 +108,11 @@ def assert_recipe_unchanged(
             f"recipe lineage mismatch: pinned={pinned.lineage_id} "
             f"observed={observed.lineage_id}"
         )
+
+def success_prioritized_reward(strict_success: bool, passed_checks: int, family_div: float) -> float:
+    """Authorize on strict success; bound partial credit below 1.0 for failures."""
+    if family_div <= 0:
+        raise ValueError("family_div must be positive")
+    progress = passed_checks / (passed_checks + family_div)
+    return (1.0 + progress) if strict_success else progress
+

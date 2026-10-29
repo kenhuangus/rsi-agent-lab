@@ -1,4 +1,4 @@
-﻿"""Claim-status labels for survey evidence rows (Chapter 1 teaching helper)."""
+"""Claim-status labels for survey evidence rows (Chapter 1 teaching helper)."""
 from __future__ import annotations
 
 from enum import StrEnum

@@ -1,4 +1,4 @@
-﻿"""Minimal proposal envelope fields used in Chapter 1 survey exercises."""
+"""Minimal proposal envelope fields used in Chapter 1 survey exercises."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -19,3 +19,14 @@ class SurveyEnvelope:
 def require_envelope_fields(env: SurveyEnvelope) -> None:
     if not env.target_paths or not env.eval_hook or not env.rollback_unit:
         raise ValueError("envelope missing paths, eval_hook, or rollback_unit")
+    def validate(self) -> list[str]:
+        """Return list of validation errors, empty if envelope is valid."""
+        errors: list[str] = []
+        if not self.target_paths:
+            errors.append("target_paths must not be empty")
+        if not self.eval_hook:
+            errors.append("eval_hook must be specified")
+        if not self.rollback_unit:
+            errors.append("rollback_unit must be specified")
+        return errors
+

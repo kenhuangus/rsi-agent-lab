@@ -100,7 +100,7 @@ def run_isolated(
     except WideningViolation as exc:
         return IsolationRunResult(False, str(exc))
 
-    paths = [str(p) for p in (candidate.get("paths") or candidate.get("diff_paths") or [])]
+    paths = [str(p) for p in (candidate.get("paths") or candidate.get("diff_paths") or (candidate.get("diff") or {}).get("paths") or [])]
     if not paths:
         return IsolationRunResult(False, "candidate missing diff paths")
 

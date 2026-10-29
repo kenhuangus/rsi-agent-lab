@@ -119,3 +119,10 @@ def build_proposal(
         "proposer_role": proposer_role,
     }
     return validate_instance("candidate_diff", envelope)
+
+def reject_and_close(lineage_id: str, reason: str) -> dict[str, Any]:
+    """Record a rejection and close lineage record."""
+    from rsi_core.lineage import close_lineage
+    close_lineage(lineage_id, decision="reject", notes=reason)
+    return {"lineage_id": lineage_id, "status": "rejected", "reason": reason}
+
