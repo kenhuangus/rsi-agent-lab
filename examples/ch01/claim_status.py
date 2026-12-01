@@ -6,7 +6,7 @@ from enum import StrEnum
 
 class ClaimStatus(StrEnum):
     PEER_REVIEWED = "peer_reviewed"
-    PREPRINT = "preprint"
+    ARXIV = "arxiv"
     LAB_ACCOUNT = "lab_account"
     UNVERIFIED = "unverified"
 

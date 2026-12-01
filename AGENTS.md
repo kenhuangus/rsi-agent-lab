@@ -1,8 +1,9 @@
 # AGENTS.md — RSI lab companion
 
-## Google Docs are the single source of truth (HARD)
+## Single Source of Truth (HARD)
 
-- **Deliverable = live Google Docs** listed in [`docs/GDOC_IDS.json`](docs/GDOC_IDS.json). Ken reviews Docs only.
+- **Text SoT — Live Google Docs:** Live Google Docs listed in [`docs/GDOC_IDS.json`](docs/GDOC_IDS.json) are the single source of truth for all chapter prose, headings, tables, and figures. Ken reviews Docs only.
+- **Code SoT — GitHub (`kenhuangus/rsi-agent-lab`):** GitHub `main` is the single source of truth for all runnable code, schemas, tests, and CLI commands. Whenever code is fixed or changed on GitHub and that code appears in a chapter, reflect the exact change in the corresponding live Google Doc before claiming done (verify with `python scripts/verify_chapter_code_vs_github.py`).
 - `manuscript/*.md` is **local staging** (gitignored). Markdown edits are not shipped until published.
 - After any chapter prose/outline/figure/table/heading change, publish before claiming done:
   `python scripts/publish_chapter_to_gdoc.py --ch N`
